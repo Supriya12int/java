@@ -1,0 +1,40 @@
+import java.util.*;
+class main{
+     public static void df(char[][]grid,int i,int j){
+          if(i<0||j<0||i>=grid.length||j>=grid[0].length||grid[i][j]=='0'){
+              return ;
+          }
+          grid[i][j]='0';
+          
+          df(grid,i+1,j);
+          df(grid,i-1,j);
+          df(grid,i,j+1);
+          df(grid,i,j-1);
+     }
+     public static int island(char[][]grid){
+         int count=0;
+         
+         for(int i=0;i<grid.length;i++){
+             for(int j=0;j<grid[i].length;j++){
+                 if(grid[i][j]=='1'){
+                     count++;
+                     df(grid,i,j);
+                 }
+             }
+         }
+         return count;
+     }
+    
+    
+    
+    
+    public static void main(String [] args){
+        char[][] grid = {
+            {'1','1','0','0'},
+            {'1','0','0','1'},
+            {'0','0','1','1'}
+        };
+        int res=island(grid);
+        System.out.println(res);
+    }
+}

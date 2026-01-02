@@ -1,0 +1,71 @@
+class Solution {
+    public int lengthOfLastWord(String s) {
+       s=s.trim();
+
+       int len=0;
+       for(int i=s.length()-1;i>=0;i--){
+           if(s.charAt(i)!=' '){
+                len++;
+           }else if(len>0){
+               break;
+           }
+       }
+         return len;
+           
+    }
+}
+this is for last word length so teh main logic is where we have if s.charAt(i)!=" "then len++;
+
+
+class Solution {
+    public int strStr(String haystack, String needle) {
+        for(int i=0,j=needle.length();j<=haystack.length();i++,j++){
+            if(haystack.substring(i,j).equals(needle)){
+                return i;
+            }
+        }
+        return -1;
+    }
+}
+//this is for strStr so the main logic is we have taken two pointer i and j and compared substring with needle if equal return i else -1
+//problem question is about find the index of first occurence of needle in haystack if not found return -1
+
+
+class Solution {
+    public int firstUniqChar(String s) {
+        int[] count = new int[26];
+
+        // Step 1: count frequency
+        for (int i = 0; i < s.length(); i++) {
+            count[s.charAt(i) - 'a']++;
+        }
+
+        // Step 2: find first unique
+        for (int i = 0; i < s.length(); i++) {
+            if (count[s.charAt(i) - 'a'] == 1) {
+                return i;
+            }
+        }
+        return -1;
+    }
+}
+//this is count of first non repeating char
+//input: s = "leetcode"
+//output: 0
+
+class Solution {
+    public boolean detectCapitalUse(String word) {
+       
+       if(word.equals(word.toUpperCase())) return true;
+
+       if(word.equals(word.toLowerCase())) retuarn true;
+
+       if(Character.isUpperCase(word.charAt(0)) &&
+             word.substring(1).equals(word.substring(1).toLowerCase()) ) return true;
+       return false;      
+    }
+   
+}
+this problem is about detect capital use so the main logic is we have three conditions all upper case all lower case first upper rest lower case
+//input: word = "USA"
+//output: true

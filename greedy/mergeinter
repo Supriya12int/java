@@ -1,0 +1,113 @@
+import java.util.*;
+
+public class MergeInter {
+
+    public int[][] merge(int[][] intervals) {
+
+        // Step 1: sort by start time
+        Arrays.sort(intervals, (a, b) -> a[0] - b[0]);
+
+        List<int[]> list = new ArrayList<>();
+
+        int start = intervals[0][0];
+        int end = intervals[0][1];
+
+        // Step 2: merge intervals
+        for (int i = 1; i < intervals.length; i++) {
+
+            if (end >= intervals[i][0]) {
+                // overlap → extend end
+                end = Math.max(end, intervals[i][1]);
+            } else {
+                // no overlap → store previous interval
+                list.add(new int[]{start, end});
+                start = intervals[i][0];
+                end = intervals[i][1];
+            }
+        }
+
+        // add last interval
+        list.add(new int[]{start, end});
+
+        // convert List to array
+        return list.toArray(new int[list.size()][]);
+    }
+
+    // 🔹 MAIN METHOD
+    public static void main(String[] args) {
+
+        MergeInter obj = new MergeInter();
+
+        int[][] intervals = {
+            {1, 3},
+            {2, 6},
+            {8, 10},
+            {15, 18}
+        };
+
+        int[][] result = obj.merge(intervals);
+
+        // print result
+        for (int[] arr : result) {
+            System.out.println(arr[0] + " " + arr[1]);
+        }
+    }
+}
+
+
+import java.util.*;
+
+public class MergeIntervalsList {
+
+    public List<List<Integer>> merge(int[][] intervals) {
+
+        Arrays.sort(intervals, (a, b) -> a[0] - b[0]);
+
+        List<List<Integer>> result = new ArrayList<>();
+
+        int start = intervals[0][0];
+        int end = intervals[0][1];
+
+        for (int i = 1; i < intervals.length; i++) {
+
+            if (end >= intervals[i][0]) {
+                // overlap → merge
+                end = Math.max(end, intervals[i][1]);
+            } else {
+                // no overlap → store previous interval
+                result.add(Arrays.asList(start, end));
+                start = intervals[i][0];
+                end = intervals[i][1];
+            }
+        }
+
+        // add last interval
+        result.add(Arrays.asList(start, end));
+
+        return result;
+    }
+
+    // 🔹 MAIN METHOD
+    public static void main(String[] args) {
+
+        MergeIntervalsList obj = new MergeIntervalsList();
+
+        int[][] intervals = {
+            {1, 3},
+            {2, 6},
+            {8, 10},
+            {15, 18}
+        };
+
+        List<List<Integer>> result = obj.merge(intervals);
+
+        // print result
+        for (List<Integer> interval : result) {
+            System.out.println(interval);
+        }
+    }
+}
+
+// Example 1:
+// Input: intervals = [[1,3],[2,6],[8,10],[15,18]]
+// Output: [[1,6],[8,10],[15,18]]

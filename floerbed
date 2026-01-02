@@ -1,0 +1,35 @@
+
+import java.util.*;
+
+class solution{
+      public static boolean flower(int []nums,int n){
+          for(int i=0;i<nums.length;i++){
+              if(nums[i]==0){
+                  int left=(nums[i]==0)?0:nums[i-1];
+                  int right=(nums[i]==nums.length-1)?0:nums[i+1];
+              
+                  if(left==0 && right==0){
+                      nums[i]=1;
+                      n--;
+                    }
+                  if(n==0){
+                      return true;
+                    }
+              }
+          }
+          return n<=0;
+      }
+    
+    
+    
+    
+    
+    public static void main(String[]args){
+        int [] arr={1,0,1,0,1};
+        int n=1;
+       System.out.println(flower(arr,n));
+    }
+}
+//input: flowerbed = [1,0,0,0,1], n = 1
+//output: true
+//explanation: You can place a flower at position 2 (0-indexed) without violating the no-adjacent-flowers rule.

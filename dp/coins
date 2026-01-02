@@ -1,0 +1,61 @@
+1.// Online Java Compiler
+// Use this editor to write, compile and run your Java code online
+
+import java.util.*;
+class Main {
+    
+       public static int pro(int[]coins,int am){
+           
+           int []dp=new int[am+1];
+           
+           Arrays.fill(dp,am+1);
+           
+           dp[0]=0;
+           for(int i=1;i<=am;i++){
+               for(int coin:coins){
+                   if(i>=coin){
+                       dp[i]=Math.min(dp[i],dp[i-coin]+1);
+                   }
+               }
+           }
+           
+           
+          return (dp[am]>am?-1:dp[am]);
+       }
+    
+    
+    public static void main(String[] args) {
+        int[] coins = {1,2,5};
+        int amount = 11;
+        int res=pro(coins,amount);
+        System.out.println(res);
+    }
+}
+// Input: coins = [1,2,5], amount = 11
+// Output: 3
+// Explanation: 11 = 5 + 5 + 1
+2.
+class Solution {
+    public int change(int amount, int[] coins) {
+
+        int[] dp = new int[amount + 1];
+        dp[0] = 1;
+
+        for (int coin : coins) {
+            for (int i = coin; i <= amount; i++) {
+                dp[i] += dp[i - coin];
+            }
+        }
+
+        return dp[amount];
+    }
+}
+ this is combination not minimum so the it is different
+ imput: amount = 5, coins = [1, 2, 5]
+ output: 4
+ // Explanation: there are four ways to make up the amount:
+    // 5=5
+    // 5=2+2+1
+    // 5=2+1+1+1
+    // 5=1+1+1+1+1
+ 3.
